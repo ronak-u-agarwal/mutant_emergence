@@ -1,8 +1,8 @@
 # Modeling Mutation Emergence
 
-**[Read the write-up (PDF)](mutation-emergence.pdf)**
+**[Read the write-up (PDF)](mutation-emergence.pdf)** · [LaTeX source](mutation-emergence.tex)
 
-A probability-and-calculus model of how a changing population affects the emergence of new mutations. This two-page write-up by **Ronak Agarwal** is an excerpt from a larger independent high-school research project motivated by COVID-19.
+A probability-and-calculus model of how a dynamic population size affects the emergence of new mutations. This two-page write-up is an excerpt from a larger independent high-school research project motivated by COVID-19.
 
 ## What the write-up covers
 
@@ -14,4 +14,13 @@ The focus is the mathematical derivation. The proportional relationship between 
 
 ## Files
 
-[mutation-emergence.pdf](mutation-emergence.pdf) contains the full excerpt, titled *Excerpt from Modelling COVID-19 Mutant Emergence*. It is the same PDF previously linked through Google Drive, now available directly in this repository.
+- [mutation-emergence.pdf](mutation-emergence.pdf): the full excerpt.
+- [mutation-emergence.tex](mutation-emergence.tex): the original Overleaf source.
+
+## Build
+
+With a LaTeX installation that includes `babel` (English), `geometry`, `amsmath`, `graphicx`, `hyperref`, and `titling`, run from this directory:
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error mutation-emergence.tex
+```

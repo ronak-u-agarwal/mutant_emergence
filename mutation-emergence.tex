@@ -1,0 +1,81 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=1.25cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{titling}
+\predate{}
+\postdate{}
+\title{Excerpt from Modelling COVID-19 Mutant Emergence }
+\author{Ronak Agarwal}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+
+\section{Introduction}
+%\subsection{What this paper is}
+%This excerpt is part of a much larger project; to keep the size of this supplement less than two pages, I took this extract to highlight the type of work I could independently complete my junior year, before I started working with a professor.
+\subsection{Background}
+Infectious diseases are constantly mutating. New treatments must be continually developed, antibiotic resistance is spreading, and new strains of diseases render developed vaccinations useless. Mutation rate is related to population size: in larger populations, there are more opportunities for mutations to occur. Currently, there is a strong need for models that incorporate population size into the determination of the rate of emergence of new mutations in a population. The model developed in this part of the project finds the effect of population size on mutation rate by using a continuous function of population size to calculate the probability of at least one mutation occurring in a certain time interval. The model then uses probability theory to find the mutation rate at a certain time. This process could be widely utilized in many different fields, ranging from cancer therapy to evolutionary biology. 
+
+\section{Mathematical process}
+
+\subsection{Finding the probability of no mutations occurring in a given interval of time for a changing population}
+The first step is to define $c$ as the probability that $1$ case mutates in $1$ unit of time, so $(1-c)$ is the probability that $1$ case doesn’t mutate in $1$ unit of time. Therefore, $(1-c)^{n}$ is the probability that $n$ cases don’t mutate in $1$ unit of time, and $(1-c)^{nt}$ is the probability that $n$ cases don’t mutate in $t$ units of time. 
+\newline
+\newline
+When finding the probability of no mutations occurring in a given span of time, splitting the time span into smaller intervals will allow us to change the size of the population in different time subsections. If we multiply the probability of no mutations emerging in each subsection of time, we can get an approximate probability of no mutations occurring in a changing population. As the size of the time intervals approaches $0$, our approximate probability approaches the exact probability:
+
+\[
+\lim_{d\to\infty} \prod_{i=0}^{d} (1 - c)^{(t_{i+1}-t_{i})*(n(t_{i}))}  
+\]
+, where $n(t)$ is population as a function of time. This creates something interesting: we have an infinite product, where each multiplicand approaches the value $1$. Because we are multiplying with same base, we can add the exponents to get a Riemann sum, which we can make an integral:
+
+\[
+(1 - c)^{\int_{t_{initial}}^{t_{terminal}} n(t) \,dt}
+\]
+Now we have an expression for the probability of no mutations emerging in a given interval of time $(t_{initial}, t_{terminal})$ with a continuous function of population $n(t)$. 
+
+
+\subsection{Finding the rate of mutation emergence at a given time}
+Next, we can find the rate of mutation emergence. We use the cumulative density function (cdf): the $cdf(k)$ of the time to the next mutation, for an initial starting time of $t_{initial}$, finds the probability that it takes less than the input $k$ units of time for the next mutation to occur. In other words, $cdf(k)$ is the probability that $T < k$, where $T$ is the time to the next mutation. 
+Therefore, denoting $p(x)$ to be the probability that boolean variable $x$ is true, 
+\[cdf(k) = p(T<k) = 1 - p(T>k) = 1 - p(\text{no mutations in interval } ( t_{initial},k)) = 1 - (1 - c)^{\int_{t_{initial}}^{k} n(t) \,dt}
+\]
+In a given interval, the area under the curve of the probability density function (pdf) of time to the next mutation is the probability that the next mutation occurs in the given interval of time. Furthermore, the pdf is found by taking the derivative of the cdf with respect to $t$.
+
+\[
+pdf(k) = -(\ln{(1 - c)})*(n(k+t_{initial}))*(1 - c)^{\int_{t_{initial}}^{k} n(t) \,dt}
+\]
+The exponential probability distribution models the probability distribution of the time until the first occurrence of a random event that has a constant probability of occurring. To model mutation rate in a constant population, we would use the exponential probability distribution:
+\[
+exp(\lambda, k) = \lambda*e^{-\lambda*k}
+\]
+, where $\lambda$ is the expected rate of mutation, in mutations per unit of time, and $k$ is the time after $t_{initial}$. At a single moment in time, the mutation rate depends on the size of the population. Therefore, when a changing population and constant population are the same size, they have the same mutation rate. Thus, we can use the pdf from a changing population to find the rate of mutation at time $t$ by setting $t_{initial}$ to $t$ and finding $\lambda$ such that $pdf(0) = exp(\lambda, 0)$. We can then use this value of $\lambda$ as an estimate for the rate of mutation at time $t$. As $exp(\lambda, 0) = \lambda$, the expected rate of mutation at time $t$ is found by setting $t_{initial} = t$, and inputting $0$ into the pdf produced:
+\[
+\text{Rate of Mutation}(t) = pdf(0) = -(\ln{(1 - c)})*(n(t))
+\]
+\section{Concluding remarks}
+The model produced successfully uses probability theory and calculus to calculate the theoretical impact of population size on mutation rate. Additionally, given an input of $n(t)$ and $c$, the model can find the rate of mutation at any point in time and the probability of at least one mutation occurring in any given time interval. 
+\newline
+\newline
+One important thing to note is that the conclusion, that the rate of expected mutations is proportional to the size of the population, is trivial, as rate of number of absolute mutations is additive. However, my method both provides a cool new probabilistic path to this answer, provides a coefficient of proportionality, and opens up the process to the modification of parts to better match a wider range of real world situations. 
+\newline
+\newline
+While applicable to infectious disease, the process developed could easily be applied to other fields of research. For example, this model could help determine the effect of tumor size on resistance to treatment or enhance the accuracy of timelines produced by changes in population genomics. 
+
+\end{document}
